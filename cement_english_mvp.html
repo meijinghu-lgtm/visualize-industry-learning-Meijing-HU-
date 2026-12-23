@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>工业英语情景实战（水泥行业版）</title>
+  <style>
+    :root {
+      --primary: #1E3A8A;
+      --primary-light: #2563EB;
+      --primary-bg: #EFF6FF;
+      --accent: #F97316;
+      --accent-light: #FFEDD5;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --warning: #CA8A04;
+      --warning-bg: #FEF9C3;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0F172A;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    /* Mobile-first App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.35);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body { padding: 20px 12px; }
+      .app-shell { min-height: calc(100vh - 40px); border-radius: 28px; overflow: hidden; }
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      color: #fff;
+      padding: 18px 18px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.35);
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: #BFDBFE; margin-top: 1px; }
+
+    .badge-line {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.22);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #DBEAFE;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 28px;
+    }
+
+    .panel { display: none; animation: fadeUp 0.28s ease; }
+    .panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    /* SVG Flowchart */
+    .svg-wrap {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .flow-svg { width: 100%; height: auto; display: block; }
+
+    .flow-arrow-line {
+      stroke: #1E3A8A;
+      stroke-width: 2.5;
+      stroke-dasharray: 6 5;
+      fill: none;
+      animation: dashMove 1.4s linear infinite;
+    }
+
+    @keyframes dashMove {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .node-group { cursor: pointer; transition: transform 0.15s ease; }
+    .node-group:active { opacity: 0.85; }
+    .node-rect { transition: all 0.2s ease; }
+    .node-group.selected .node-rect {
+      stroke: var(--accent) !important;
+      stroke-width: 3 !important;
+      fill: #FFF7ED !important;
+    }
+    .node-group.alert .node-rect {
+      stroke: var(--accent) !important;
+      stroke-width: 3 !important;
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0px rgba(249,115,22,0.4)); }
+      50% { filter: drop-shadow(0 0 7px rgba(249,115,22,0.85)); }
+    }
+
+    .arrow-hit { cursor: pointer; }
+    .arrow-badge { transition: transform 0.15s ease; }
+    .arrow-hit:hover .arrow-badge { fill: #F97316; }
+
+    .hint-bar {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Node Pills */
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-top: 10px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .node-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .node-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Detail Card */
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .term-en { font-size: 18px; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .term-cn { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .abbr-tag {
+      background: var(--accent-light);
+      color: #C2410C;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .info-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .info-text { font-size: 13.5px; color: var(--text); line-height: 1.45; }
+
+    .fault-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .fault-tag {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    /* Style Switcher */
+    .style-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 11px;
+      margin: 12px 0 10px;
+    }
+    .style-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .style-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .quote-box {
+      background: var(--primary-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .quote-box.ccr {
+      background: #FFF7ED;
+      border-left-color: var(--accent);
+    }
+    .quote-en { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.5; }
+    .quote-cn { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:active { opacity: 0.85; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* TRY: Meeting Simulator */
+    .stage-progress {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .stage-step {
+      background: #E2E8F0;
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+      transition: all 0.25s;
+    }
+    .stage-step.done { background: var(--success-bg); color: var(--success); }
+    .stage-step.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(30,58,138,0.28); }
+
+    .alert-banner {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #9A3412;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .chat-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      animation: fadeUp 0.22s ease;
+    }
+    .msg-ai {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .option-card:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+    .option-card.correct { border-color: var(--success); background: var(--success-bg); }
+    .option-card.warn { border-color: var(--warning); background: var(--warning-bg); }
+    .option-card.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .option-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* APPLY: Quiz */
+    .scenario-box {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 1px solid #FDBA74;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .scenario-title { font-size: 13px; font-weight: 800; color: #C2410C; margin-bottom: 4px; }
+    .scenario-text { font-size: 13.5px; color: #7C2D12; line-height: 1.5; }
+
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .vocab-chip {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #BFDBFE;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vocab-chip:active { background: var(--primary); color: #fff; }
+
+    textarea {
+      width: 100%;
+      min-height: 98px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    textarea:focus { border-color: var(--primary); }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .score-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .score-num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .score-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .arrow-toast {
+      background: #0F172A;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-top: 10px;
+      animation: fadeUp 0.2s ease;
+      display: none;
+    }
+    .arrow-toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">CE</div>
+          <div>
+            <div class="brand-title">工业英语情景实战</div>
+            <div class="brand-sub">水泥行业版 · Learn → Try → Apply</div>
+          </div>
+        </div>
+        <div class="badge-line">Line 1–3 通用</div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="learn">1. Learn 工艺</button>
+        <button class="tab-btn" data-tab="try">2. Try 会议</button>
+        <button class="tab-btn" data-tab="apply">3. Apply 实战</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- ==================== TAB 1: LEARN ==================== -->
+      <section id="tab-learn" class="panel active">
+        <div class="card">
+          <div class="section-title">
+            <span>水泥生产工艺流程图</span>
+            <span style="font-size:11px;color:#F97316;">● 可点击节点与箭头</span>
+          </div>
+          <p class="section-desc">点击下方 5 个核心设备热区学习正宗表述，点击 <b>蓝色虚线箭头</b> 查看工序衔接动词。</p>
+
+          <div class="svg-wrap">
+            <svg class="flow-svg" viewBox="0 0 420 265" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/>
+                </marker>
+              </defs>
+
+              <!-- Row 1: Crusher -> Mill -> Preheater -->
+              <!-- Arrow 1: Crusher -> Mill -->
+              <path class="flow-arrow-line" d="M 118 52 L 154 52" marker-end="url(#arrowBlue)" />
+              <g class="arrow-hit" onclick="showArrow('a1')">
+                <circle class="arrow-badge" cx="136" cy="52" r="9" fill="#1E3A8A"/>
+                <text x="136" y="55.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">→</text>
+              </g>
+
+              <!-- Arrow 2: Mill -> Preheater -->
+              <path class="flow-arrow-line" d="M 264 52 L 300 52" marker-end="url(#arrowBlue)" />
+              <g class="arrow-hit" onclick="showArrow('a2')">
+                <circle class="arrow-badge" cx="282" cy="52" r="9" fill="#1E3A8A"/>
+                <text x="282" y="55.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">→</text>
+              </g>
+
+              <!-- Arrow 3: Preheater -> Kiln (turn down) -->
+              <path class="flow-arrow-line" d="M 355 86 L 355 128 L 288 128 L 288 158" marker-end="url(#arrowBlue)" />
+              <g class="arrow-hit" onclick="showArrow('a3')">
+                <circle class="arrow-badge" cx="322" cy="128" r="9" fill="#1E3A8A"/>
+                <text x="322" y="131.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">↓</text>
+              </g>
+
+              <!-- Arrow 4: Kiln -> Cooler -->
+              <path class="flow-arrow-line" d="M 205 198 L 160 198" marker-end="url(#arrowBlue)" />
+              <g class="arrow-hit" onclick="showArrow('a4')">
+                <circle class="arrow-badge" cx="182" cy="198" r="9" fill="#1E3A8A"/>
+                <text x="182" y="201.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">←</text>
+              </g>
+
+              <!-- Node 1: Crusher -->
+              <g class="node-group selected" id="svg-crusher" onclick="selectNode('crusher')">
+                <rect class="node-rect" x="12" y="20" width="106" height="64" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+                <text x="65" y="45" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="800">1. Crusher</text>
+                <text x="65" y="61" text-anchor="middle" fill="#64748B" font-size="10">破碎系统</text>
+                <text x="65" y="75" text-anchor="middle" fill="#F97316" font-size="8.5" font-weight="700">Quarry → Belt</text>
+              </g>
+
+              <!-- Node 2: Mill & Separator -->
+              <g class="node-group" id="svg-mill" onclick="selectNode('mill')">
+                <rect class="node-rect" x="158" y="20" width="106" height="64" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+                <text x="211" y="43" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="800">2. Mill &amp;</text>
+                <text x="211" y="57" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="800">Separator</text>
+                <text x="211" y="73" text-anchor="middle" fill="#64748B" font-size="10">粉磨与选粉</text>
+              </g>
+
+              <!-- Node 3: Preheater -->
+              <g class="node-group" id="svg-preheater" onclick="selectNode('preheater')">
+                <rect class="node-rect" x="304" y="20" width="104" height="64" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+                <text x="356" y="45" text-anchor="middle" fill="#1E3A8A" font-size="12" font-weight="800">3. Preheater</text>
+                <text x="356" y="61" text-anchor="middle" fill="#64748B" font-size="10">5级旋风预热器</text>
+                <text x="356" y="75" text-anchor="middle" fill="#F97316" font-size="8.5" font-weight="700">+ Calciner</text>
+              </g>
+
+              <!-- Node 4: Rotary Kiln -->
+              <g class="node-group" id="svg-kiln" onclick="selectNode('kiln')">
+                <rect class="node-rect" x="208" y="162" width="160" height="72" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+                <text x="288" y="189" text-anchor="middle" fill="#1E3A8A" font-size="13" font-weight="800">4. Rotary Kiln</text>
+                <text x="288" y="206" text-anchor="middle" fill="#64748B" font-size="10.5">回转窑煅烧带</text>
+                <text x="288" y="222" text-anchor="middle" fill="#F97316" font-size="9" font-weight="700">🔥 BZT ~1450°C</text>
+              </g>
+
+              <!-- Node 5: Grate Cooler & Bag Filter -->
+              <g class="node-group" id="svg-cooler" onclick="selectNode('cooler')">
+                <rect class="node-rect" x="14" y="162" width="144" height="72" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+                <text x="86" y="187" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="800">5. Grate Cooler &amp;</text>
+                <text x="86" y="202" text-anchor="middle" fill="#1E3A8A" font-size="11.5" font-weight="800">Bag Filter</text>
+                <text x="86" y="220" text-anchor="middle" fill="#64748B" font-size="10">篦冷机与袋收尘</text>
+              </g>
+
+              <!-- Legend label -->
+              <text x="210" y="254" text-anchor="middle" fill="#94A3B8" font-size="9.5">Material Flow (实/虚线表示工艺流向) · Click nodes or arrows</text>
+            </svg>
+          </div>
+
+          <div class="arrow-toast" id="arrow-toast"></div>
+
+          <div class="pill-row" id="node-pills"></div>
+        </div>
+
+        <!-- Equipment Detail Card -->
+        <div class="card" id="detail-card"></div>
+      </section>
+
+      <!-- ==================== TAB 2: TRY ==================== -->
+      <section id="tab-try" class="panel">
+        <div class="card">
+          <div class="section-title">
+            <span>跨国水泥厂早会模拟</span>
+            <button class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="resetMeeting()">重新开始</button>
+          </div>
+          <p class="section-desc">你作为本地工程师，向伦敦总部厂长（Plant Director）汇报昨夜 Line 1 窑系统异常。</p>
+
+          <div class="stage-progress" id="stage-progress"></div>
+
+          <div id="diagnosis-alert" class="alert-banner" style="display:none;">
+            <span>🚨</span>
+            <span>系统联动高亮：当前故障热区为 <b>Preheater（预热器结皮）</b> 与 <b>Rotary Kiln（烧成带掉窑皮）</b></span>
+          </div>
+
+          <div class="chat-box" id="chat-box"></div>
+
+          <div id="options-area"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: APPLY ==================== -->
+      <section id="tab-apply" class="panel">
+        <div class="card">
+          <div class="section-title">
+            <span>实战通关小测</span>
+            <button class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="nextScenario()">换一题</button>
+          </div>
+          <p class="section-desc">根据下方突发工况，点击词库标签拼句或自由输入一段英文早会汇报。</p>
+
+          <div class="scenario-box">
+            <div class="scenario-title" id="scenario-title"></div>
+            <div class="scenario-text" id="scenario-text"></div>
+          </div>
+
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:600;">点击词汇快捷插入：</div>
+          <div class="chip-pool" id="chip-pool"></div>
+
+          <textarea id="apply-input" placeholder="例如：Our BZT dropped below spec and the grate cooler is under heavy load..."></textarea>
+
+          <button class="btn-accent" onclick="evaluateApply()">提交并生成评分卡</button>
+
+          <div id="score-result" style="display:none;margin-top:14px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 核心解耦数据对象 COURSE_DATA —— 可直接替换为 Excel 导出的 JSON 词库
+    // =========================================================================
+    const COURSE_DATA = {
+      hotspots: [
+        {
+          id: "crusher",
+          short: "1. Crusher",
+          name_en: "Crusher System",
+          name_cn: "破碎系统（颚破/反击破）",
+          abbr: "Crusher",
+          key_term: "Discharge Opening / Feeder",
+          process_verb: "Crushing raw limestone from quarry to belt feed size",
+          faults: ["jammed by oversize chunks", "blockage at chute", "worn hammer/jaw"],
+          sop_en: "Limestone quarry material shall be crushed to the specified feed size before entering the chamber belt conveyor.",
+          sop_cn: "矿山石灰石须破碎至规定入磨粒度后，方可进入皮带输送机。",
+          ccr_en: "The crusher got jammed by oversize limestone chunks; we need to clear the blockage before restarting the feed.",
+          ccr_cn: "破碎机被大块石灰石卡住了，重启喂料前得先清堵。"
+        },
+        {
+          id: "mill",
+          short: "2. Mill",
+          name_en: "Mill & Separator",
+          name_cn: "粉磨与选粉系统",
+          abbr: "Mill / Sep",
+          key_term: "Raw Mill / Cement Mill / V-Separator",
+          process_verb: "Grinding clinker or raw meal and classifying fineness via air separator",
+          faults: ["unstable fineness", "high residue on sieve", "roller press vibration"],
+          sop_en: "Air separator speed shall be adjusted continuously to maintain consistent Blaine fineness and minimize sieve residue.",
+          sop_cn: "应持续调节选粉机转速，以保持稳定的比表面积并降低筛余量。",
+          ccr_en: "The separator speed is drifting, causing unstable fineness in the ball mill output. Keep an eye on the sieve residue.",
+          ccr_cn: "选粉机转速在飘，导致球磨出料细度不稳，盯紧筛余。"
+        },
+        {
+          id: "preheater",
+          short: "3. Preheater",
+          name_en: "Preheater & Calciner",
+          name_cn: "五级旋风预热器与分解炉",
+          abbr: "PH / Calciner",
+          key_term: "5-Stage Cyclone Preheater",
+          process_verb: "Preheating raw meal via exhaust gas prior to calcination",
+          faults: ["cyclone clogging", "build-up / blockage", "exit gas temp spike"],
+          sop_en: "Raw meal is preheated through a 5-stage cyclone suspension preheater prior to entering the rotary kiln inlet.",
+          sop_cn: "生料经五级旋风悬浮预热器预热后，进入回转窑窑尾。",
+          ccr_en: "We're seeing a blockage forming in the bottom cyclone of the preheater; differential pressure is spiking.",
+          ccr_cn: "预热器底级旋风筒好像结皮堵料了，压差正在飙升。"
+        },
+        {
+          id: "kiln",
+          short: "4. Kiln",
+          name_en: "Rotary Kiln",
+          name_cn: "回转窑煅烧带",
+          abbr: "BZT ~1450°C",
+          key_term: "BZT - Burning Zone Temperature",
+          process_verb: "Calcining and sintering raw meal into cement clinker",
+          faults: ["losing coating", "red spot on shell", "ring formation", "axial movement"],
+          sop_en: "Burning zone temperature (BZT) shall be strictly maintained around 1450°C to ensure stable coating formation and clinker quality.",
+          sop_cn: "烧成带温度（BZT）须严格控制在 1450°C 左右，以保证窑皮稳定和熟料质量。",
+          ccr_en: "Our BZT dropped below spec, and we're losing coating in the burning zone. Dial back the feed a bit.",
+          ccr_cn: "烧成带温度掉出指标了，窑皮也在脱落，先把喂料往回降一点。"
+        },
+        {
+          id: "cooler",
+          short: "5. Cooler",
+          name_en: "Grate Cooler & Bag Filter",
+          name_cn: "篦冷机与袋式收尘器",
+          abbr: "Cooler / BF",
+          key_term: "ΔP - Differential Pressure",
+          process_verb: "Rapidly quenching hot clinker and capturing kiln/cooler exhaust dust",
+          faults: ["grate plate damage", "heavy load / thick bed", "filter bag blinded", "high ΔP"],
+          sop_en: "Hot clinker discharged from the kiln is rapidly quenched by the grate cooler, while exhaust dust is captured by the bag filter.",
+          sop_cn: "出窑高温熟料经篦冷机骤冷，废气粉尘由袋式收尘器捕集。",
+          ccr_en: "The grate cooler is under heavy load and bag filter ΔP is high—let's check if any filter bags are blinded or torn.",
+          ccr_cn: "篦冷机负荷太重，而且袋收尘压差偏高，去查下是不是滤袋糊袋或破损了。"
+        }
+      ],
+
+      arrows: {
+        a1: { title: "Crusher → Raw Mill", expr: "is conveyed and fed into", cn: "被输送并喂入", example: "Crushed limestone is conveyed via belt and fed into the raw mill." },
+        a2: { title: "Raw Mill → Preheater", expr: "is homogenized and lifted to", cn: "均化后提升至", example: "Raw meal leaves the homo silo and is lifted to the 5-stage preheater." },
+        a3: { title: "Preheater → Rotary Kiln", expr: "is preheated and discharged into", cn: "经预热后进入", example: "Preheated raw meal is discharged into the rotary kiln inlet for sintering." },
+        a4: { title: "Rotary Kiln → Grate Cooler", expr: "is rapidly quenched by", cn: "被迅速骤冷", example: "Hot clinker from the kiln is rapidly quenched by the air-quenching grate cooler." }
+      },
+
+      meeting: [
+        {
+          stage: "Opening",
+          label: "1. Opening 破冰",
+          director: "Morning team. I saw an alert on Line 1 last night. Before we dive into the weeds, can you give me the quick TL;DR of what's happening?",
+          highlight: false,
+          options: [
+            {
+              text: "Morning Alex. Let's walk through the current status of Line 1. The kiln is still running, so there's no full stoppage, but we need to address a preheater bottleneck.",
+              quality: "best",
+              tag: "✅ 地道专业",
+              feedback: "非常棒！先同步核心状态（no full stoppage），再自然引出问题节点（walk through / bottleneck），完全符合外企早会节奏。"
+            },
+            {
+              text: "Good morning. Yesterday night Line 1 had some bad things happen, I will tell you one by one.",
+              quality: "warn",
+              tag: "⚠️ 中式直译",
+              feedback: "表达能听懂但不够专业。建议用 'walk through the current status' 和 'anomaly / bottleneck' 替代 'bad things'。"
+            },
+            {
+              text: "Preheater blocked. Kiln very hot. You need to approve stopping now.",
+              quality: "wrong",
+              tag: "❌ 过于生硬",
+              feedback: "开场直接下结论并施压容易引发抵触，应该先安抚影响范围，再逐步进入诊断。"
+            }
+          ]
+        },
+        {
+          stage: "Diagnosis",
+          label: "2. Diagnosis 汇报",
+          director: "Good to hear the kiln is still turning. What actually triggered the alarm? Was it a mill issue or the kiln itself?",
+          highlight: true,
+          options: [
+            {
+              text: "We noticed a blockage building up in the bottom cyclone of the preheater. On top of that, our BZT dropped below spec and we're losing coating in the burning zone.",
+              quality: "best",
+              tag: "✅ 地道专业",
+              feedback: "精准命中两大核心故障术语（blockage / bottom cyclone / BZT dropped below spec / losing coating），并使用 'On top of that' 自然叠加问题。"
+            },
+            {
+              text: "The preheater has dirt inside and the kiln fire is not big enough, so the skin fell down.",
+              quality: "warn",
+              tag: "⚠️ 术语不准",
+              feedback: "窑皮不能说 'skin'，应使用 'coating'；旋风筒结皮堵塞用 'blockage / clogging / build-up'。"
+            },
+            {
+              text: "I'm not sure, maybe the operator did something wrong with the coal feed.",
+              quality: "wrong",
+              tag: "❌ 缺乏担当",
+              feedback: "会议汇报切忌在无数据时直接甩锅给操作员，应客观陈述传感器指标和设备状态。"
+            }
+          ]
+        },
+        {
+          stage: "Trade-offs",
+          label: "3. Trade-offs 权衡",
+          director: "That sounds risky. Why don't we shut down Line 1 right now and clear the cyclone build-up immediately?",
+          highlight: true,
+          options: [
+            {
+              text: "Shutting down the kiln now will breach our clinker supply schedule. Have we considered a temporary workaround—dialing back the feed rate and air-blasting the cyclone first?",
+              quality: "best",
+              tag: "✅ 委婉且有方案",
+              feedback: "经典职场沟通术：先量化直接停窑的代价，再用 'Have we considered a temporary workaround?' 提出低成本折中方案。"
+            },
+            {
+              text: "No, we cannot stop now because boss will be angry about output.",
+              quality: "warn",
+              tag: "⚠️ 理由单薄",
+              feedback: "要从业务/交付（clinker supply schedule / SLA）角度说明风险，而不是情绪化地提老板生气。"
+            },
+            {
+              text: "Okay, let's stop everything right now and wait for maintenance.",
+              quality: "wrong",
+              tag: "❌ 缺乏权衡",
+              feedback: "盲目全停成本极高，资深工程师会评估停窑窗口与临时降负荷运行的权衡。"
+            }
+          ]
+        },
+        {
+          stage: "Action Items",
+          label: "4. Actions 拍板",
+          director: "Fair point, let's hold off on the full shutdown for now. What's the concrete plan and when do we review?",
+          highlight: false,
+          options: [
+            {
+              text: "We'll clear the build-up on the afternoon shift and monitor BZT hourly. Can we get an ETA on the spare filter bags? I'll circle back tomorrow morning with the trend chart.",
+              quality: "best",
+              tag: "✅ 闭环清晰",
+              feedback: "Action Items 必备三要素：谁做/何时做（afternoon shift）、要什么资源（ETA on spare parts）、何时复盘（circle back）。"
+            },
+            {
+              text: "We will try our best to fix it soon and tell you later.",
+              quality: "warn",
+              tag: "⚠️ 过于模糊",
+              feedback: "'try our best' 和 'later' 在跨国会议里等于没有承诺，必须给出明确时间节点（ETA / tomorrow morning）。"
+            },
+            {
+              text: "Done. Meeting over, thank you.",
+              quality: "wrong",
+              tag: "❌ 没有闭环",
+              feedback: "缺少行动项确认和跟进时间，容易导致问题反复悬而未决。"
+            }
+          ]
+        }
+      ],
+
+      applyScenarios: [
+        {
+          title: "突发工况 #1：窑系统温度波动与篦冷机过载",
+          desc: "回转窑烧成带温度（BZT）骤降，且篦冷机（Grate Cooler）负荷过重。请用英文汇报情况并提出临时处理动作。",
+          chips: ["BZT dropped below spec", "grate cooler", "under heavy load", "dial back the feed", "monitor hourly", "circle back", "temporary workaround"],
+          keywords: ["bzt", "cooler", "load", "feed", "coating", "monitor", "circle back", "workaround", "eta", "drop", "temp"],
+          sample: "Our BZT dropped below spec and the grate cooler is currently under heavy load. As a temporary workaround, we'll dial back the feed rate and monitor the kiln shell hourly, then circle back before the night shift."
+        },
+        {
+          title: "突发工况 #2：袋收尘压差异常与选粉细度不稳",
+          desc: "袋式收尘器压差（ΔP）突然飙升，怀疑有滤袋糊袋或破损；同时水泥磨选粉机细度波动。请向厂长简短汇报。",
+          chips: ["bag filter", "ΔP is high", "blinded or torn", "air separator", "unstable fineness", "check", "ETA"],
+          keywords: ["bag filter", "filter", "dp", "Δp", "blinded", "torn", "separator", "fineness", "check", "eta", "sieve"],
+          sample: "The bag filter ΔP is spiking, so we need to inspect if any filter bags are blinded or torn. Meanwhile, the air separator speed is drifting, causing unstable fineness. We'll check both units now and share an ETA shortly."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // State & Navigation
+    // =========================================================================
+    let currentNodeId = "crusher";
+    let currentStyle = "sop"; // 'sop' | 'ccr'
+    let meetingStep = 0;
+    let meetingLocked = false;
+    let scenarioIdx = 0;
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Speech Synthesis helper
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持语音朗读，请使用 Chrome / Edge / Safari 预览。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // TAB 1: LEARN
+    // =========================================================================
+    function renderNodePills() {
+      const wrap = document.getElementById("node-pills");
+      wrap.innerHTML = COURSE_DATA.hotspots.map(n =>
+        `<button class="node-pill ${n.id === currentNodeId ? 'active' : ''}" onclick="selectNode('${n.id}')">${n.short}</button>`
+      ).join("");
+    }
+
+    function selectNode(id) {
+      currentNodeId = id;
+      document.querySelectorAll(".node-group").forEach(g => g.classList.remove("selected"));
+      const target = document.getElementById("svg-" + id);
+      if (target) target.classList.add("selected");
+      document.getElementById("arrow-toast").classList.remove("show");
+      renderNodePills();
+      renderDetailCard();
+    }
+
+    function switchStyle(style) {
+      currentStyle = style;
+      renderDetailCard();
+    }
+
+    function showArrow(key) {
+      const a = COURSE_DATA.arrows[key];
+      const toast = document.getElementById("arrow-toast");
+      toast.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong style="color:#FDBA74;">流向表达 · ${a.title}</strong>
+          <button onclick="speakText('${a.example.replace(/'/g, "\\'")}')" style="background:#F97316;border:none;color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;cursor:pointer;">🔊 朗读</button>
+        </div>
+        <div>衔接动词：<b style="color:#93C5FD;">${a.expr}</b>（${a.cn}）</div>
+        <div style="margin-top:3px;color:#E2E8F0;font-style:italic;">"${a.example}"</div>
+      `;
+      toast.classList.add("show");
+    }
+
+    function renderDetailCard() {
+      const n = COURSE_DATA.hotspots.find(item => item.id === currentNodeId);
+      const isCCR = currentStyle === "ccr";
+      const quoteEn = isCCR ? n.ccr_en : n.sop_en;
+      const quoteCn = isCCR ? n.ccr_cn : n.sop_cn;
+      const escapedQuote = quoteEn.replace(/'/g, "\\'");
+
+      document.getElementById("detail-card").innerHTML = `
+        <div class="detail-header">
+          <div>
+            <div class="term-en">${n.name_en}</div>
+            <div class="term-cn">${n.name_cn} · <span style="color:#1E3A8A;font-weight:600;">${n.key_term}</span></div>
+          </div>
+          <div class="abbr-tag">${n.abbr}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Process Verb（工艺动作）</div>
+          <div class="info-text">${n.process_verb}</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-label">Fault / Alarm（典型异常）</div>
+          <div class="fault-tags">
+            ${n.faults.map(f => `<span class="fault-tag">⚠ ${f}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="style-switch">
+          <button class="style-btn ${!isCCR ? 'active' : ''}" onclick="switchStyle('sop')">📄 SOP 技术规范风</button>
+          <button class="style-btn ${isCCR ? 'active' : ''}" onclick="switchStyle('ccr')">📻 CCR 中控室口语</button>
+        </div>
+
+        <div class="quote-box ${isCCR ? 'ccr' : ''}">
+          <div class="quote-en">"${quoteEn}"</div>
+          <div class="quote-cn">${quoteCn}</div>
+        </div>
+
+        <button class="btn-primary" onclick="speakText('${escapedQuote}')">
+          🔊 点击朗读发音（${isCCR ? 'CCR 现场口语' : 'SOP 规范描述'}）
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: TRY (Meeting Simulator)
+    // =========================================================================
+    function renderStageProgress() {
+      document.getElementById("stage-progress").innerHTML = COURSE_DATA.meeting.map((m, idx) => {
+        let cls = "";
+        if (idx < meetingStep) cls = "done";
+        else if (idx === meetingStep) cls = "active";
+        return `<div class="stage-step ${cls}">${m.stage}</div>`;
+      }).join("");
+    }
+
+    function resetMeeting() {
+      meetingStep = 0;
+      meetingLocked = false;
+      document.getElementById("chat-box").innerHTML = "";
+      renderMeetingStep();
+    }
+
+    function renderMeetingStep() {
+      renderStageProgress();
+      const chat = document.getElementById("chat-box");
+      const opts = document.getElementById("options-area");
+      const alertBox = document.getElementById("diagnosis-alert");
+
+      if (meetingStep >= COURSE_DATA.meeting.length) {
+        alertBox.style.display = "none";
+        opts.innerHTML = `
+          <div class="feedback-box" style="background:var(--success-bg);border:1px solid #86EFAC;color:#166534;">
+            <strong>🎉 恭喜通关本次跨国早会模拟！</strong><br/>
+            你已经完整走完了 Opening → Diagnosis → Trade-offs → Action Items 4 个核心节点。
+          </div>
+          <button class="btn-accent" onclick="document.querySelector('[data-tab=apply]').click()">进入 3. Apply 实战小测 →</button>
+        `;
+        return;
+      }
+
+      const stepData = COURSE_DATA.meeting[meetingStep];
+      alertBox.style.display = stepData.highlight ? "flex" : "none";
+
+      chat.innerHTML += `
+        <div class="msg msg-ai">
+          <div class="msg-role">Plant Director (Alex) · ${stepData.label}</div>
+          <div>${stepData.director}</div>
+        </div>
+      `;
+      chat.scrollTop = chat.scrollHeight;
+
+      meetingLocked = false;
+      opts.innerHTML = `<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;">请选择最得体的工程师回复：</div>` +
+        stepData.options.map((o, i) => `
+          <div class="option-card" id="opt-${i}" onclick="chooseOption(${i})">
+            <div class="option-tag" id="opt-tag-${i}">选项 ${String.fromCharCode(65 + i)}</div>
+            <div>${o.text}</div>
+          </div>
+        `).join("") + `<div id="meeting-feedback"></div>`;
+    }
+
+    function chooseOption(idx) {
+      if (meetingLocked) return;
+      meetingLocked = true;
+      const stepData = COURSE_DATA.meeting[meetingStep];
+      const opt = stepData.options[idx];
+
+      const card = document.getElementById("opt-" + idx);
+      const tag = document.getElementById("opt-tag-" + idx);
+      if (opt.quality === "best") card.classList.add("correct");
+      else if (opt.quality === "warn") card.classList.add("warn");
+      else card.classList.add("wrong");
+      tag.textContent = opt.tag;
+
+      const chat = document.getElementById("chat-box");
+      chat.innerHTML += `
+        <div class="msg msg-user">
+          <div class="msg-role" style="color:#FDE68A;">You (Local Engineer)</div>
+          <div>${opt.text}</div>
+        </div>
+      `;
+      chat.scrollTop = chat.scrollHeight;
+
+      const bg = opt.quality === "best" ? "#DCFCE7" : (opt.quality === "warn" ? "#FEF9C3" : "#FEE2E2");
+      const fg = opt.quality === "best" ? "#166534" : (opt.quality === "warn" ? "#854D0E" : "#991B1B");
+
+      document.getElementById("meeting-feedback").innerHTML = `
+        <div class="feedback-box" style="background:${bg};color:${fg};">
+          <b>点评：</b>${opt.feedback}
+        </div>
+        <button class="btn-primary" onclick="advanceMeeting()">
+          ${meetingStep < COURSE_DATA.meeting.length - 1 ? "进入下一阶段 →" : "查看通关总结"}
+        </button>
+      `;
+    }
+
+    function advanceMeeting() {
+      meetingStep++;
+      renderMeetingStep();
+    }
+
+    // =========================================================================
+    // TAB 3: APPLY (Quiz & Scoring)
+    // =========================================================================
+    function renderScenario() {
+      const s = COURSE_DATA.applyScenarios[scenarioIdx];
+      document.getElementById("scenario-title").textContent = s.title;
+      document.getElementById("scenario-text").textContent = s.desc;
+      document.getElementById("apply-input").value = "";
+      document.getElementById("score-result").style.display = "none";
+      document.getElementById("chip-pool").innerHTML = s.chips.map(c =>
+        `<button class="vocab-chip" onclick="insertChip('${c.replace(/'/g, "\\'")}')">+ ${c}</button>`
+      ).join("");
+    }
+
+    function nextScenario() {
+      scenarioIdx = (scenarioIdx + 1) % COURSE_DATA.applyScenarios.length;
+      renderScenario();
+    }
+
+    function insertChip(text) {
+      const el = document.getElementById("apply-input");
+      el.value = (el.value.trim() ? el.value.trim() + " " : "") + text;
+      el.focus();
+    }
+
+    function evaluateApply() {
+      const text = document.getElementById("apply-input").value.trim().toLowerCase();
+      if (!text) {
+        alert("请先点击词汇标签或输入一段英文汇报哦！");
+        return;
+      }
+      const s = COURSE_DATA.applyScenarios[scenarioIdx];
+      let hitCount = 0;
+      s.keywords.forEach(kw => { if (text.includes(kw)) hitCount++; });
+
+      const termScore = Math.min(100, Math.max(45, Math.round((hitCount / 4) * 100)));
+      const actionWords = ["will", "monitor", "check", "dial back", "circle back", "eta", "workaround", "inspect"];
+      const actionHits = actionWords.filter(w => text.includes(w)).length;
+      const meetingScore = Math.min(100, Math.max(50, 50 + actionHits * 18));
+      const lenScore = text.split(/\s+/).length >= 12 ? 92 : 68;
+
+      const box = document.getElementById("score-result");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="score-grid">
+          <div class="score-item">
+            <div class="score-num">${termScore}</div>
+            <div class="score-lbl">术语准确度</div>
+          </div>
+          <div class="score-item">
+            <div class="score-num">${meetingScore}</div>
+            <div class="score-lbl">会议推进力</div>
+          </div>
+          <div class="score-item">
+            <div class="score-num">${lenScore}</div>
+            <div class="score-lbl">语言自然度</div>
+          </div>
+        </div>
+        <div class="quote-box ccr">
+          <div class="info-label" style="color:#C2410C;">参考高分范句（可朗读跟读）</div>
+          <div class="quote-en">"${s.sample}"</div>
+        </div>
+        <button class="btn-primary" onclick="speakText('${s.sample.replace(/'/g, "\\'")}')">🔊 朗读参考范句</button>
+      `;
+    }
+
+    // Init
+    renderNodePills();
+    renderDetailCard();
+    renderMeetingStep();
+    renderScenario();
+  </script>
+</body>
+</html>
